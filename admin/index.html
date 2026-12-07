@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel · Arthur Bottoni</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="painel.css">
+</head>
+<body>
+<div class="tricolore" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<main id="entrar" class="entrar" hidden>
+  <form class="entrar__form" id="entrar-form">
+    <p class="marca">Arthur Bottoni</p>
+    <h1>Painel do site</h1>
+    <label for="senha">Senha</label>
+    <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+    <button class="botao" type="submit">Entrar</button>
+    <p class="aviso" id="entrar-aviso" role="alert"></p>
+  </form>
+</main>
+
+<div id="painel" hidden>
+  <header class="topo">
+    <div class="topo__in">
+      <p class="marca">Arthur Bottoni <span>painel</span></p>
+      <nav class="abas" role="tablist" aria-label="Seções do painel">
+        <button role="tab" data-aba="turmas" aria-selected="true">Turmas</button>
+        <button role="tab" data-aba="cursos" aria-selected="false">Cursos</button>
+        <button role="tab" data-aba="produtos" aria-selected="false">Despensa</button>
+        <button role="tab" data-aba="receitas" aria-selected="false">Receitas</button>
+        <button role="tab" data-aba="geral" aria-selected="false">Avisos e fotos</button>
+        <button role="tab" data-aba="reservas" aria-selected="false">Reservas <span class="contador" id="novas" hidden></span></button>
+      </nav>
+      <div class="topo__acoes">
+        <a class="link" href="../" target="_blank" rel="noopener">Ver o site</a>
+        <button class="link" type="button" id="sair">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="conteudo" id="conteudo" tabindex="-1"></main>
+
+  <footer class="barra" id="barra">
+    <p id="estado" aria-live="polite">Tudo salvo.</p>
+    <button class="link" type="button" id="desfazer" hidden>Descartar alterações</button>
+    <button class="botao" type="button" id="salvar" disabled>Salvar e publicar</button>
+  </footer>
+</div>
+
+<script src="painel.js"></script>
+</body>
+</html>
