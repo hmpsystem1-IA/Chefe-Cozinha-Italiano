@@ -1,0 +1,264 @@
+{
+  "versao": 1,
+  "aviso": "Benvenuti. As datas das turmas saem primeiro no grupo.",
+  "grupo": "",
+  "fotos": {
+    "hero": {
+      "src": "fotos/risotto-milanese.jpg",
+      "alt": "Risoto à milanesa do chef Arthur Bottoni, servido no prato",
+      "pos": "50% 50%"
+    },
+    "chef": {
+      "src": "arthur-bottoni.webp",
+      "alt": "O chef Arthur Bottoni sorrindo, de dólmã preta, com uma concha e uma escumadeira",
+      "pos": "50% 20%"
+    },
+    "madre": {
+      "src": "fotos/arthur-e-a-mae.webp",
+      "alt": "Arthur Bottoni de dólmã preta, sorrindo de braços cruzados ao lado da mãe, de vestido laranja",
+      "pos": "35% 18%"
+    },
+    "tavola": {
+      "src": "fotos/panna-cotta.jpg",
+      "alt": "Copinhos de panna cotta com calda vermelha e morango, em fila na bancada da cozinha",
+      "pos": "50% 62%"
+    }
+  },
+  "cursos": [
+    {
+      "id": "risotti",
+      "nome": "Risotti",
+      "chamada": "risotto",
+      "pratos": [
+        {
+          "nome": "Risotto alla milanese",
+          "desc": "Arroz, caldo e açafrão."
+        },
+        {
+          "nome": "Risotto ai funghi",
+          "desc": "Cogumelos e parmesão."
+        },
+        {
+          "nome": "Risotto al limone",
+          "desc": "Limão e manteiga."
+        }
+      ],
+      "naAula": "Tostar o arroz, molhar com caldo quente e dar o ponto com manteiga e queijo.",
+      "paraQuem": "Quem cozinha em casa, com ou sem prática.",
+      "datasValor": "Saem primeiro no grupo das turmas.",
+      "preco": "",
+      "foto": {
+        "src": "fotos/risotto-pomodoro.jpg",
+        "alt": "Risoto de tomate com rúcula e queijo ralado num prato fundo branco",
+        "pos": "50% 52%"
+      },
+      "agenda": "Risotto alla milanese e mais dois pratos."
+    },
+    {
+      "id": "cappelletti",
+      "nome": "Cappelletti",
+      "chamada": "cappelletti",
+      "pratos": [
+        {
+          "nome": "Cappelletti in brodo",
+          "desc": "Massa recheada no caldo."
+        },
+        {
+          "nome": "Cappelletti di carne",
+          "desc": "Recheio de carne e queijo."
+        },
+        {
+          "nome": "Burro e salvia",
+          "desc": "Manteiga e sálvia."
+        }
+      ],
+      "naAula": "Abrir a massa, rechear, fechar um a um e cozinhar no caldo.",
+      "paraQuem": "Quem cozinha em casa, com ou sem prática.",
+      "datasValor": "Saem primeiro no grupo das turmas.",
+      "preco": "",
+      "foto": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Kneading_Chapati_Dough_04.jpg/1280px-Kneading_Chapati_Dough_04.jpg",
+        "alt": "Mãos abrindo massa com um rolo numa tábua enfarinhada",
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Kneading_Chapati_Dough_04.jpg/960px-Kneading_Chapati_Dough_04.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Kneading_Chapati_Dough_04.jpg/1280px-Kneading_Chapati_Dough_04.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Kneading_Chapati_Dough_04.jpg/1920px-Kneading_Chapati_Dough_04.jpg 1920w"
+      },
+      "agenda": "Cappelletti in brodo e mais dois pratos."
+    },
+    {
+      "id": "pasta-fresca",
+      "nome": "Pasta fresca",
+      "chamada": "pasta fresca",
+      "pratos": [
+        {
+          "nome": "Tagliatelle",
+          "desc": "Massa aberta e cortada à mão."
+        },
+        {
+          "nome": "Gnocchi di patate",
+          "desc": "Batata, farinha e mão leve."
+        },
+        {
+          "nome": "Lasagne",
+          "desc": "Folhas finas, em camadas."
+        }
+      ],
+      "naAula": "Fazer a massa de ovos, abrir, cortar e cozinhar na hora.",
+      "paraQuem": "Quem cozinha em casa, com ou sem prática.",
+      "datasValor": "Saem primeiro no grupo das turmas.",
+      "preco": "",
+      "foto": {
+        "src": "fotos/tagliatelle-pesto.jpg",
+        "alt": "Ninho de tagliatelle ao pesto num prato branco, visto de cima",
+        "pos": "50% 50%"
+      },
+      "agenda": "Tagliatelle e mais dois pratos."
+    },
+    {
+      "id": "sughi",
+      "nome": "Sughi",
+      "chamada": "molhos",
+      "pratos": [
+        {
+          "nome": "Sugo al pomodoro",
+          "desc": "Tomate, alho e manjericão."
+        },
+        {
+          "nome": "Ragù alla bolognese",
+          "desc": "Carne em cozimento lento."
+        },
+        {
+          "nome": "Pesto genovese",
+          "desc": "Manjericão, pinoli e queijo."
+        }
+      ],
+      "naAula": "Três molhos de base, do tomate ao pesto, cada um com a sua massa.",
+      "paraQuem": "Quem cozinha em casa, com ou sem prática.",
+      "datasValor": "Saem primeiro no grupo das turmas.",
+      "preco": "",
+      "foto": {
+        "src": "fotos/ossobuco-polenta.jpg",
+        "alt": "Ossobuco com molho sobre polenta cremosa e folhas de manjericão",
+        "pos": "50% 50%"
+      },
+      "agenda": "Sugo al pomodoro e mais dois pratos."
+    }
+  ],
+  "turmas": [],
+  "produtos": [
+    {
+      "nome": "Salsa piccante",
+      "desc": "Molho de pimenta fermentada.",
+      "foto": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Fermented_hot_sauce.jpg/1280px-Fermented_hot_sauce.jpg",
+        "alt": "Garrafa de molho de pimenta ao lado de um pires",
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Fermented_hot_sauce.jpg/960px-Fermented_hot_sauce.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Fermented_hot_sauce.jpg/1280px-Fermented_hot_sauce.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Fermented_hot_sauce.jpg/1920px-Fermented_hot_sauce.jpg 1920w",
+        "pos": "50% 45%"
+      }
+    },
+    {
+      "nome": "Limoncello",
+      "desc": "Licor de limão, servido gelado.",
+      "foto": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Elderflower_cordial_in_bottles.jpg/1280px-Elderflower_cordial_in_bottles.jpg",
+        "alt": "Cinco garrafas de licor dourado em fila",
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Elderflower_cordial_in_bottles.jpg/960px-Elderflower_cordial_in_bottles.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Elderflower_cordial_in_bottles.jpg/1280px-Elderflower_cordial_in_bottles.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Elderflower_cordial_in_bottles.jpg/1920px-Elderflower_cordial_in_bottles.jpg 1920w"
+      }
+    },
+    {
+      "nome": "Peperoncino",
+      "desc": "Pimenta para o sugo.",
+      "foto": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/VitorJubini_MercadoDaVilaRubim_Vitoria_ES_%2839182859020%29_%28square_crop%29.jpg/1280px-VitorJubini_MercadoDaVilaRubim_Vitoria_ES_%2839182859020%29_%28square_crop%29.jpg",
+        "alt": "Pimentas vermelhas frescas num mercado de Vitória",
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/VitorJubini_MercadoDaVilaRubim_Vitoria_ES_%2839182859020%29_%28square_crop%29.jpg/960px-VitorJubini_MercadoDaVilaRubim_Vitoria_ES_%2839182859020%29_%28square_crop%29.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/VitorJubini_MercadoDaVilaRubim_Vitoria_ES_%2839182859020%29_%28square_crop%29.jpg/1280px-VitorJubini_MercadoDaVilaRubim_Vitoria_ES_%2839182859020%29_%28square_crop%29.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/VitorJubini_MercadoDaVilaRubim_Vitoria_ES_%2839182859020%29_%28square_crop%29.jpg/1920px-VitorJubini_MercadoDaVilaRubim_Vitoria_ES_%2839182859020%29_%28square_crop%29.jpg 1920w"
+      }
+    },
+    {
+      "nome": "Pane della casa",
+      "desc": "Pão de fermentação natural.",
+      "foto": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Home_made_sour_dough_bread.jpg/1280px-Home_made_sour_dough_bread.jpg",
+        "alt": "Pães rústicos enfarinhados num pano de linho",
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Home_made_sour_dough_bread.jpg/960px-Home_made_sour_dough_bread.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Home_made_sour_dough_bread.jpg/1280px-Home_made_sour_dough_bread.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Home_made_sour_dough_bread.jpg/1920px-Home_made_sour_dough_bread.jpg 1920w"
+      }
+    },
+    {
+      "nome": "Spezie",
+      "desc": "Mistura de temperos da casa.",
+      "foto": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Bumbu_dan_Rempah_-_rempah.jpg/1280px-Bumbu_dan_Rempah_-_rempah.jpg",
+        "alt": "Pimentas, alho, gengibre e grãos sobre fundo escuro",
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Bumbu_dan_Rempah_-_rempah.jpg/960px-Bumbu_dan_Rempah_-_rempah.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Bumbu_dan_Rempah_-_rempah.jpg/1280px-Bumbu_dan_Rempah_-_rempah.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Bumbu_dan_Rempah_-_rempah.jpg/1920px-Bumbu_dan_Rempah_-_rempah.jpg 1920w"
+      }
+    },
+    {
+      "nome": "Amaretti",
+      "desc": "Biscoito de amêndoa para o café.",
+      "foto": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Gray_espresso_cup_with_amaretto_1.jpg/1280px-Gray_espresso_cup_with_amaretto_1.jpg",
+        "alt": "Xícara de espresso com um biscoito amaretto no pires",
+        "srcset": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Gray_espresso_cup_with_amaretto_1.jpg/960px-Gray_espresso_cup_with_amaretto_1.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Gray_espresso_cup_with_amaretto_1.jpg/1280px-Gray_espresso_cup_with_amaretto_1.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Gray_espresso_cup_with_amaretto_1.jpg/1920px-Gray_espresso_cup_with_amaretto_1.jpg 1920w"
+      }
+    }
+  ],
+  "receitas": [
+    {
+      "nome": "Risotto alla milanese",
+      "desc": "Risoto de açafrão.",
+      "ingredientes": [
+        "320 g de arroz carnaroli",
+        "1 litro de caldo quente",
+        "1 cebola, manteiga e parmesão",
+        "Açafrão e vinho branco"
+      ],
+      "preparo": [
+        "Refogue a cebola na manteiga e toste o arroz.",
+        "Junte o vinho e o caldo, concha a concha, por 17 minutos.",
+        "Fora do fogo, bata com manteiga e parmesão."
+      ]
+    },
+    {
+      "nome": "Cappelletti in brodo",
+      "desc": "Massa recheada no caldo.",
+      "ingredientes": [
+        "300 g de farinha e 3 ovos",
+        "200 g de carne cozida e moída",
+        "80 g de parmesão e noz-moscada",
+        "2 litros de caldo de galinha"
+      ],
+      "preparo": [
+        "Abra a massa fina e corte quadrados de 4 cm.",
+        "Recheie, dobre em triângulo e una as pontas.",
+        "Cozinhe 4 minutos no caldo fervente."
+      ]
+    },
+    {
+      "nome": "Tagliatelle",
+      "desc": "Massa fresca de ovos.",
+      "ingredientes": [
+        "400 g de farinha de trigo",
+        "4 ovos",
+        "Uma pitada de sal"
+      ],
+      "preparo": [
+        "Sove a farinha com os ovos por 10 minutos.",
+        "Descanse 30 minutos, abra e corte tiras de 7 mm.",
+        "Cozinhe 2 minutos em água salgada."
+      ]
+    },
+    {
+      "nome": "Sugo al pomodoro",
+      "desc": "Molho de tomate de base.",
+      "ingredientes": [
+        "800 g de tomate pelado",
+        "2 dentes de alho",
+        "4 colheres de azeite",
+        "Manjericão e sal"
+      ],
+      "preparo": [
+        "Doure o alho no azeite, em fogo baixo.",
+        "Junte o tomate amassado e o sal.",
+        "Cozinhe 25 minutos e finalize com manjericão."
+      ]
+    }
+  ]
+}
