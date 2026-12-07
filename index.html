@@ -270,7 +270,7 @@
           <li data-date=""><h3 lang="it">Sughi</h3><p>Sugo al pomodoro e mais dois pratos.</p><time hidden></time><button class="btn btn--plain" type="button" data-pick="Sughi">Escolher</button></li>
           </ol>
         </div>
-        <form class="comanda" id="comanda" data-endpoint="" novalidate>
+        <form class="comanda" id="comanda" data-endpoint="/api/reservas" novalidate>
           <h3 lang="it">La comanda</h3>
           <fieldset class="seg comanda__aula"><legend>Curso</legend><input type="radio" name="aula" id="a0" value="Risotti" checked><label for="a0">Risotti</label><input type="radio" name="aula" id="a1" value="Cappelletti"><label for="a1">Cappelletti</label><input type="radio" name="aula" id="a2" value="Pasta fresca"><label for="a2">Pasta fresca</label><input type="radio" name="aula" id="a3" value="Sughi"><label for="a3">Sughi</label></fieldset>
           <div class="comanda__row">
@@ -287,6 +287,8 @@
           <label for="zap">WhatsApp</label>
           <input id="zap" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required>
           <input type="hidden" name="lugares" value="2">
+          <input type="hidden" name="turma" value="">
+          <div class="comanda__isca" aria-hidden="true"><label for="site-isca">Não preencha</label><input id="site-isca" name="site" type="text" tabindex="-1" autocomplete="off"></div>
           <button class="btn" type="submit">Reservar 2 lugares</button>
           <p class="comanda__help" id="comanda-help" aria-live="polite"></p>
           <figure class="qr" hidden>
@@ -313,19 +315,23 @@
         <a href="#reserva">Agenda</a>
       </nav>
     </div>
-    <p class="small" data-credits>Fotografias: <a href="https://commons.wikimedia.org/wiki/File:Kneading_Chapati_Dough_04.jpg">Ssemmanda will</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Fermented_hot_sauce.jpg">Veganbaking.net</a> (CC BY-SA 2.0), <a href="https://commons.wikimedia.org/wiki/File:Elderflower_cordial_in_bottles.jpg">Jim Champion</a> (CC BY-SA 2.0), <a href="https://commons.wikimedia.org/wiki/File:VitorJubini_MercadoDaVilaRubim_Vitoria_ES_(39182859020)_(square_crop).jpg">MTur Destinos</a> (domínio público), <a href="https://commons.wikimedia.org/wiki/File:Home_made_sour_dough_bread.jpg">Tomascastelazo</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Bumbu_dan_Rempah_-_rempah.jpg">Galeri ega</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Gray_espresso_cup_with_amaretto_1.jpg">Friedrich Haag</a> (CC BY-SA 4.0), via Wikimedia Commons. Pratos: Arthur Bottoni.</p>
+    <p class="small" data-credits>Fotografias: <span data-credito="Kneading_Chapati_Dough_04.jpg"><a href="https://commons.wikimedia.org/wiki/File:Kneading_Chapati_Dough_04.jpg">Ssemmanda will</a> (CC BY-SA 4.0)</span>, <span data-credito="Fermented_hot_sauce.jpg"><a href="https://commons.wikimedia.org/wiki/File:Fermented_hot_sauce.jpg">Veganbaking.net</a> (CC BY-SA 2.0)</span>, <span data-credito="Elderflower_cordial_in_bottles.jpg"><a href="https://commons.wikimedia.org/wiki/File:Elderflower_cordial_in_bottles.jpg">Jim Champion</a> (CC BY-SA 2.0)</span>, <span data-credito="VitorJubini_MercadoDaVilaRubim_Vitoria_ES_(39182859020)_(square_crop).jpg"><a href="https://commons.wikimedia.org/wiki/File:VitorJubini_MercadoDaVilaRubim_Vitoria_ES_(39182859020)_(square_crop).jpg">MTur Destinos</a> (domínio público)</span>, <span data-credito="Home_made_sour_dough_bread.jpg"><a href="https://commons.wikimedia.org/wiki/File:Home_made_sour_dough_bread.jpg">Tomascastelazo</a> (CC BY-SA 4.0)</span>, <span data-credito="Bumbu_dan_Rempah_-_rempah.jpg"><a href="https://commons.wikimedia.org/wiki/File:Bumbu_dan_Rempah_-_rempah.jpg">Galeri ega</a> (CC BY-SA 4.0)</span>, <span data-credito="Gray_espresso_cup_with_amaretto_1.jpg"><a href="https://commons.wikimedia.org/wiki/File:Gray_espresso_cup_with_amaretto_1.jpg">Friedrich Haag</a> (CC BY-SA 4.0)</span>, via Wikimedia Commons. Pratos: Arthur Bottoni.</p>
     <p class="small">&copy; 2026 Arthur Bottoni</p>
   </div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
 <script>
-/* Preencha aqui: o link do grupo (WhatsApp). */
-const SITE = { grupo: '' };
+/* O link do grupo (WhatsApp), as datas, os preços e o resto se lançam pelo painel, em /admin.
+   Sem o painel, dá para preencher o grupo aqui mesmo. */
+window.SITE = { grupo: '', precos: {} };
 </script>
+<script src="conteudo.js"></script>
 
 <script>
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', () => carregarConteudo().finally(iniciar));
+function iniciar() {
+  const SITE = window.SITE;
   /* nav: retracts on the way down, returns on the way up */
   const nav = document.querySelector('[data-nav]'); let last = 0, tick = false;
   addEventListener('scroll', () => { if (tick) return; tick = true; requestAnimationFrame(() => { const y = scrollY; nav.classList.toggle('is-retracted', y > last && y > innerHeight * 0.8); last = y; tick = false; }); }, { passive: true });
@@ -336,23 +342,25 @@ document.addEventListener('DOMContentLoaded', () => {
   tabs.forEach((t, i) => { t.addEventListener('click', () => show(t)); t.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); } }); });
 
   /* la comanda: the class, the seats, the running button */
-  const form = document.getElementById('comanda'), out = document.getElementById('lug'), seats = form.elements.lugares, send = form.querySelector('[type="submit"]'), help = document.getElementById('comanda-help');
+  const form = document.getElementById('comanda'), turma = form.elements.turma, out = document.getElementById('lug'), seats = form.elements.lugares, send = form.querySelector('[type="submit"]'), help = document.getElementById('comanda-help');
   const rows = [...document.querySelectorAll('.agenda__list > li')];
-  const sync = () => { const n = +seats.value, a = form.elements.aula.value; out.textContent = n; send.textContent = 'Reservar ' + n + (n === 1 ? ' lugar' : ' lugares'); form.querySelector('[data-step="-1"]').disabled = n <= 1; form.querySelector('[data-step="1"]').disabled = n >= 8; rows.forEach((r) => r.classList.toggle('is-picked', r.querySelector('[data-pick]').dataset.pick === a)); };
+  const sync = () => { const n = +seats.value, a = form.elements.aula.value; out.textContent = n; send.textContent = 'Reservar ' + n + (n === 1 ? ' lugar' : ' lugares'); form.querySelector('[data-step="-1"]').disabled = n <= 1; form.querySelector('[data-step="1"]').disabled = n >= 8; rows.forEach((r) => { const b = r.querySelector('[data-pick]'); r.classList.toggle('is-picked', b.dataset.pick === a && (!turma.value || b.dataset.turma === turma.value)); });
+    const preco = (SITE.precos || {})[a], unit = window.valorPreco ? valorPreco(preco) : 0, valor = form.querySelector('[data-fill="valor"], .comanda__valor');
+    if (valor) { if (preco) { valor.className = 'comanda__valor'; valor.textContent = unit ? formataPreco(String(unit * n)) + (n > 1 ? ' (' + formataPreco(preco) + ' por pessoa)' : '') : preco; } else { valor.className = 'fill'; valor.dataset.fill = 'valor'; valor.textContent = 'valor a definir'; } } };
   form.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => { seats.value = Math.min(8, Math.max(1, +seats.value + +b.dataset.step)); sync(); }));
   /* agenda: the band above shows the dish of the course just picked */
-  const pratos = { 'Risotti': 'aula-risotti', 'Cappelletti': 'aula-cappelletti', 'Pasta fresca': 'aula-pasta', 'Sughi': 'aula-sughi' };
-  const foto = () => { const from = document.querySelector('[data-slot="' + pratos[form.elements.aula.value] + '"] img'), to = document.querySelector('[data-slot="tavola"] img'); if (!from || !to) return; to.srcset = from.srcset; to.sizes = '100vw'; to.src = from.currentSrc || from.src; to.alt = from.alt; to.style.objectPosition = from.style.objectPosition || '50% 50%'; };
-  form.addEventListener('change', () => { sync(); foto(); });
-  document.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => { const r = [...form.elements.aula].find((x) => x.value === b.dataset.pick); if (r) { r.checked = true; sync(); foto(); } }));
+  const fotoDo = (curso) => { const a = [...document.querySelectorAll('.carta__panel a[data-pick]')].find((x) => x.dataset.pick === curso); return a && a.closest('.carta__panel').querySelector('.carta__photo img'); };
+  const foto = () => { const from = fotoDo(form.elements.aula.value), to = document.querySelector('[data-slot="tavola"] img'); if (!from || !to) return; to.srcset = from.srcset; to.sizes = '100vw'; to.src = from.currentSrc || from.src; to.alt = from.alt; to.style.objectPosition = from.style.objectPosition || '50% 50%'; };
+  form.addEventListener('change', (e) => { if (e.target.name === 'aula') turma.value = ''; sync(); foto(); });
+  document.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => { const r = [...form.elements.aula].find((x) => x.value === b.dataset.pick); if (r) { r.checked = true; turma.value = b.dataset.turma || ''; sync(); foto(); } }));
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const bad = [form.elements.nome, form.elements.whatsapp].find((f) => { const ok = f.checkValidity(); f.toggleAttribute('aria-invalid', !ok); return !ok; });
     if (bad) { bad.setAttribute('aria-describedby', help.id); help.textContent = 'Falta preencher ' + (bad.name === 'nome' ? 'o nome' : 'o WhatsApp') + '.'; bad.focus(); return; }
-    if (!form.dataset.endpoint) { help.textContent = 'Nada foi enviado: este formulário ainda não está conectado.'; return; }
+    if (!form.dataset.endpoint || location.protocol === 'file:') { help.textContent = 'Nada foi enviado: este formulário ainda não está conectado.'; return; }
     send.setAttribute('aria-busy', 'true');
     fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form) })
-      .then((r) => { help.textContent = r.ok ? 'Pedido recebido. O chef confirma pelo WhatsApp.' : 'O pedido não passou. Tente de novo em um minuto.'; })
+      .then((r) => { help.textContent = r.ok ? 'Pedido recebido. O chef confirma pelo WhatsApp.' : r.status === 404 || r.status === 405 ? 'Nada foi enviado: este formulário ainda não está conectado.' : 'O pedido não passou. Tente de novo em um minuto.'; if (r.ok) { form.elements.nome.value = ''; form.elements.whatsapp.value = ''; } })
       .catch(() => { help.textContent = 'O pedido não passou. Tente de novo em um minuto.'; })
       .finally(() => send.removeAttribute('aria-busy'));
   });
@@ -380,7 +388,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* QR: the group link when there is one, this agenda until then */
   const fig = document.querySelector('.qr');
   if (window.qrcode) { const q = qrcode(0, 'M'); q.addData(SITE.grupo || location.href.split('#')[0] + '#reserva'); q.make(); const im = new Image(132, 132); im.alt = 'QR code'; im.src = q.createDataURL(6, 0); fig.prepend(im); if (SITE.grupo) fig.querySelector('figcaption').textContent = 'Aponte a câmera do celular e entre no grupo das turmas.'; fig.hidden = false; }
-});
+}
 </script>
 <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
